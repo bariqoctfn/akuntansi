@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Program Studi Akuntansi{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'website/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll('.count');
+
+    counters.forEach(counter => {
+        const updateCount = () => {
+            const target = +counter.getAttribute('data-target');
+            const current = +counter.innerText;
+            const increment = Math.ceil(target / 100);
+
+            if (current < target) {
+                counter.innerText = current + increment;
+                setTimeout(updateCount, 20);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        updateCount();
+    });
+});
+</script>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+
+        <div class="header-brand">
+            <img src="{% static 'img/logo-akuntansi.svg' %}" alt="Logo Akuntansi">
+            <h1>Program Studi Akuntansi</h1>
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}" 
+               class="nav-link {% if request.path == '/' %}active{% endif %}">
+                Beranda
+            </a>
+        
+            <a href="{% url 'about' %}" 
+               class="nav-link {% if request.path == '/about/' %}active{% endif %}">
+                Profil
+            </a>
+        
+            <a href="{% url 'berita' %}" 
+               class="nav-link {% if request.path == '/berita/' %}active{% endif %}">
+                Berita
+            </a>
+        
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <a href="/admin/">Admin Panel</a>
+                    <span>Halo, Admin</span>
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <span>Halo, {{ user.username }}</span>
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </nav>
+
+    
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>© 2026 Program Studi Akuntansi</p>
+</footer>
+
+</body>
+</html>

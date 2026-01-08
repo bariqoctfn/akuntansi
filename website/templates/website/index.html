@@ -1,0 +1,129 @@
+{% extends "website/base.html" %}
+
+{% block title %}Beranda | Akuntansi{% endblock %}
+
+{% block content %}
+
+{% if user.is_authenticated and user.mahasiswa %}
+<section class="dashboard">
+    <h3>Dashboard Mahasiswa</h3>
+
+    <div class="dashboard-card">
+        <div class="info-item">
+            <span class="label">Nama</span>
+            <span class="value">{{ user.mahasiswa.nama }}</span>
+        </div>
+
+        <div class="info-item">
+            <span class="label">NIM</span>
+            <span class="value">{{ user.mahasiswa.nim }}</span>
+        </div>
+
+        <div class="info-item">
+            <span class="label">Angkatan</span>
+            <span class="value">{{ user.mahasiswa.angkatan }}</span>
+        </div>
+
+        <div class="info-item">
+            <span class="label">Dosen Wali</span>
+            <span class="value">
+                {{ user.mahasiswa.dosen_wali|default:"Belum ditentukan" }}
+            </span>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="hero">
+    <div class="hero-icon">
+        <i class="fa-solid fa-chart-line"></i>
+    </div>
+    <h2>Selamat Datang</h2>
+    <p>
+        Website resmi Program Studi Akuntansi Fakultas Ekonomi dan Bisnis.
+        Menyediakan informasi akademik, kurikulum, dan kegiatan pendidikan.
+    </p>
+</section>
+
+
+<section class="statistik">
+    <div class="stat-item">
+        <h2 class="count" data-target="{{ statistik.dosen_tetap }}">0</h2>
+        <p>Dosen Tetap</p>
+    </div>
+
+    <div class="stat-item">
+        <h2 class="count" data-target="{{ statistik.pengajar_doktor }}">0</h2>
+        <p>Pengajar Dr/PhD</p>
+    </div>
+
+    <div class="stat-item">
+        <h2 class="count" data-target="{{ statistik.mahasiswa_aktif }}">0</h2>
+        <p>Mahasiswa Aktif</p>
+    </div>
+</section>
+
+<!-- ===== MENU IKON ===== -->
+<section class="service-wave">
+
+    <!-- WAVE ATAS -->
+    <svg class="wave-top wave-animate" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path fill="#1b3a7a"
+            d="M0,40 C120,60 240,20 360,30 480,40 600,70 720,60
+               840,50 960,20 1080,30 1200,40 1320,60 1440,40
+               L1440,0 L0,0 Z">
+        </path>
+    </svg>
+
+    <!-- MENU -->
+    <div class="service-container">
+
+        <a href="#" class="service-item fade-up" style="--delay:0s">
+            <div class="icon-circle">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <p>Pendaftaran Mahasiswa<br>Baru</p>
+        </a>
+
+        <a href="#" class="service-item fade-up" style="--delay:.1s">
+            <div class="icon-circle">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <p>One Day Service</p>
+        </a>
+
+        <a href="#" class="service-item fade-up" style="--delay:.2s">
+            <div class="icon-circle">
+                <i class="fa-solid fa-desktop"></i>
+            </div>
+            <p>Biro Teknologi Informasi</p>
+        </a>
+
+        <a href="#" class="service-item fade-up" style="--delay:.3s">
+            <div class="icon-circle">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <p>Sistem Akademik<br>Mahasiswa</p>
+        </a>
+
+        <a href="#" class="service-item fade-up" style="--delay:.4s">
+            <div class="icon-circle">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <p>e-Learning</p>
+        </a>
+
+    </div>
+
+    <!-- WAVE BAWAH -->
+    <svg class="wave-bottom wave-animate reverse" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path fill="#1b3a7a"
+            d="M0,30 C120,10 240,50 360,40 480,30 600,10 720,20
+               840,30 960,60 1080,50 1200,40 1320,20 1440,30
+               L1440,90 L0,90 Z">
+        </path>
+    </svg>
+
+</section>
+
+{% endblock %}

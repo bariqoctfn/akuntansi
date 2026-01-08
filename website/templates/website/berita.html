@@ -1,0 +1,32 @@
+{% extends "website/base.html" %}
+
+{% block title %}Berita | Akuntansi{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Berita Program Studi</h2>
+<p class="section-desc">
+    Berikut adalah berita terbaru seputar Program Studi Akuntansi.
+</p>
+
+    <div class="berita-grid">
+    {% for b in berita %}
+        <article class="berita-card">
+
+            {% if b.gambar %}
+            <img src="{{ b.gambar.url }}" alt="{{ b.judul }}">
+            {% endif %}
+
+            <div class="berita-content">
+                <h3>{{ b.judul }}</h3>
+                <span class="berita-date">{{ b.tanggal|date:"d M Y" }}</span>
+                <p>{{ b.isi|truncatewords:20 }}</p>
+
+                <a href="#" class="berita-readmore">Baca Selengkapnya →</a>
+        </div>
+
+    </article>
+{% empty %}
+    <p>Belum ada berita.</p>
+ {% endfor %}
+</div>
+{% endblock %}
